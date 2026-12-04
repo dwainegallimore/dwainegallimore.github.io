@@ -53,6 +53,7 @@ navbar:
     title: About
 
 exclude:
+  - "_drafts/README.md"
   - "CLAUDE.md"
   - "scripts"
   - "gulp"
