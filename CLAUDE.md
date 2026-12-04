@@ -70,6 +70,7 @@ scripts/privacy-scan.sh <file>...       # scan files; no args = staged changes
 - Get to the work. No recap of the whole project each session.
 - Recommendation with the trade-off, not a menu. A default I can override.
 - Scannable output: checklists, tables, code blocks.
+- This repo is a **fork** of the theme (`heiswayi/thinkspace`). `gh` defaults to the upstream for PRs, so always pass `--repo dwainegallimore/dwainegallimore.github.io` (also set via `gh repo set-default`). Never open anything upstream.
 - Stage files by explicit path (never `git add -A` or `commit -a`).
 - If a change conflicts with something already here, flag it. Never silently overwrite.
 - Say plainly if something couldn't be done or checked. Never claim a build, scan or push that didn't happen.

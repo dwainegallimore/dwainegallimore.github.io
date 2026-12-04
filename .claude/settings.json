@@ -19,7 +19,8 @@
     "ask": [
       "Bash(git push *)",
       "Bash(gh pr merge *)",
-      "Bash(gh api *)"
+      "Bash(gh api *)",
+      "Bash(gh pr create *)"
     ],
     "deny": [
       "Bash(git push --force *)",
@@ -38,6 +39,7 @@
       "Bash(git add .)",
       "Bash(git commit -a *)",
       "Bash(git commit -am *)",
+      "Bash(gh * heiswayi/*)",
       "Read(./.env*)",
       "Edit(./.claude/privacy-list.local.txt)",
       "Write(./.claude/privacy-list.local.txt)"
