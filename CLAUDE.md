@@ -18,7 +18,7 @@ These are current defaults, **open to review**. If something better comes along,
 | Categories: `professional` or `homelab` | Tells readers which hat I was wearing |
 | Drafts live in a private repo, symlinked in as `_drafts/` (gitignored) | A draft in a public repo is public, even with `published: false` or on a branch |
 | `master` is protected: changes land through a PR whose build passes | Merging = publishing; the PR build is the last check before the world sees it |
-| Projects / Homelab pages show a placeholder; real content in `drafts/` (`published: false`) | Template content shouldn't be live; these hold no private detail |
+| Projects page shows a placeholder; template in `drafts/` (`published: false`) | Template content shouldn't be live; these hold no private detail |
 
 ## Change tiers
 

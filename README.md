@@ -48,10 +48,10 @@ The pre-commit hook (`scripts/privacy-scan.sh`) runs [gitleaks](https://github.c
 
 ## Placeholder pages
 
-`/projects/` and `/homelab/` currently show a "coming soon" placeholder (`_includes/coming-soon.html`). Their real content lives in `drafts/` with `published: false`, so GitHub Pages never builds it. To preview locally:
+`/projects/` currently shows a "coming soon" placeholder (`_includes/coming-soon.html`). Their real content lives in `drafts/` with `published: false`, so GitHub Pages never builds it. To preview locally:
 
 ```
 bundle exec jekyll serve --unpublished
 ```
 
-then visit `/drafts/projects/` or `/drafts/homelab/`. When a page is ready, move it back to the repo root, set its `permalink` to `/projects/` (or `/homelab/`), delete the `published: false` line, and remove the placeholder file it replaces.
+then visit `/drafts/projects/`. When a page is ready, move it back to the repo root, set its `permalink` to `/projects/`, delete the `published: false` line, and remove the placeholder file it replaces.
