@@ -1,0 +1,80 @@
+<figure class="infra" aria-label="Home infrastructure diagram">
+  <div class="infra-head">
+    <div class="infra-title">Home infrastructure</div>
+    <div class="infra-sub">Core network, NAS &amp; compute nodes</div>
+  </div>
+
+  <div class="infra-top">
+    <div class="ic ic-solar"><i class="bi bi-sun"></i><div><b>Solar and battery</b><span>Solar PV array</span><span>Hybrid inverter &amp; battery storage</span></div></div>
+    <div class="ic ic-inet"><i class="bi bi-cloud"></i><div><b>Internet</b><span>900 Mb FTTP</span></div></div>
+    <div class="il il-1"><em>1G</em></div>
+    <div class="ic ic-gw"><i class="bi bi-router"></i><div><b>Gateway · UniFi UX7</b><span>Firewall, IDS</span><span>VLANs mgt / audio / iot / wfh / data</span></div></div>
+    <div class="ic ic-utr"><i class="bi bi-broadcast"></i><div><b>Travel router</b><span>UniFi UTR</span></div></div>
+    <div class="il il-2"><em class="c-blue">2.5G</em></div>
+    <div class="ic ic-sw"><i class="bi bi-ethernet"></i><div><b>Core switch</b><span>UniFi Flex 2.5G PoE</span></div></div>
+  </div>
+
+  <div class="infra-branch" aria-hidden="true">
+    <span class="c-blue"><em>2.5G</em></span><span class="c-teal"><em>2.5G</em></span><span class="c-orange"><em>2.5G</em></span>
+  </div>
+
+  <div class="infra-groups">
+    <section class="ig g-blue">
+      <h4><i class="bi bi-hdd-stack"></i>Compute &amp; nodes</h4>
+      <div class="is">
+        <h5>Proxmox VE cluster (Ceph)</h5>
+        <ul>
+          <li><i class="bi bi-pc"></i><b>Node 1</b><span>SFF PC</span></li>
+          <li><i class="bi bi-pc"></i><b>Node 2</b><span>SFF PC</span></li>
+          <li><i class="bi bi-pc"></i><b>Node 3</b><span>SFF PC</span></li>
+          <li><i class="bi bi-cpu"></i><b>Node 4 · AI</b><span>SFF PC</span></li>
+        </ul>
+      </div>
+      <div class="is">
+        <h5>Management</h5>
+        <ul>
+          <li><i class="bi bi-motherboard"></i><b>Raspberry Pi 5</b><span>with Hailo-10 AI accelerator</span></li>
+          <li><i class="bi bi-pc-horizontal"></i><b>Intel NUC</b><span>management</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ig g-teal">
+      <h4><i class="bi bi-hdd-network"></i>Storage &amp; NAS</h4>
+      <div class="is">
+        <h5>Network attached storage</h5>
+        <ul>
+          <li><i class="bi bi-hdd-rack"></i><b>UniFi UNAS 2</b><span>2 × 8 TB, RAID 1</span></li>
+          <li><i class="bi bi-hdd-stack"></i><b>TrueNAS SCALE</b><span>4 TB NVMe stripe: media &amp; scratch</span></li>
+        </ul>
+      </div>
+      <div class="is">
+        <h5>Backup</h5>
+        <ul>
+          <li><i class="bi bi-server"></i><b>Proxmox Backup Server</b><span>Intel NUC</span></li>
+          <li class="dash"><i class="bi bi-hdd"></i><b>PBS datastore</b><span>462 GB</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ig g-orange">
+      <h4><i class="bi bi-wifi"></i>Network &amp; access points</h4>
+      <div class="is">
+        <h5>Access switches</h5>
+        <ul>
+          <li><i class="bi bi-ethernet"></i><b>UniFi Flex 2.5G × 2</b></li>
+          <li><i class="bi bi-ethernet"></i><b>UniFi Ultra PoE</b></li>
+          <li><i class="bi bi-ethernet"></i><b>UniFi Flex Mini</b></li>
+          <li><i class="bi bi-ethernet"></i><b>Netgear GS108Ev3</b></li>
+        </ul>
+      </div>
+      <div class="is">
+        <h5>Wireless access points</h5>
+        <ul>
+          <li><i class="bi bi-wifi"></i><b>UniFi U7 Pro</b></li>
+          <li><i class="bi bi-wifi"></i><b>UniFi U7 Lite</b></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</figure>

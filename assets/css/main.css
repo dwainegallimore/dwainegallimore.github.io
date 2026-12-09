@@ -185,3 +185,103 @@ body {
   color: var(--muted);
   margin-bottom: 0.25rem;
 }
+
+/* Homelab infra diagram (_includes/homelab-diagram.html) */
+.infra {
+  --i-bg: #0e1726; --i-card: #152036; --i-line: #2b3a55;
+  --i-ink: #e9eef6; --i-muted: #97a3b8;
+  --i-blue: #4ea1ff; --i-teal: #2fd0a6; --i-orange: #f2913f;
+  margin: 1.5rem 0 2rem; padding: 1.25rem 1rem 1rem;
+  background: var(--i-bg); color: var(--i-ink);
+  border-radius: 12px; font-size: 0.8rem; line-height: 1.3;
+}
+.infra b { font-weight: 600; display: block; }
+.infra span { color: var(--i-muted); display: block; }
+.infra i.bi { font-size: 1.15rem; line-height: 1; flex: none; }
+.infra-head { text-align: center; margin-bottom: 1rem; }
+.infra-title { font-size: 1.25rem; font-weight: 700; }
+.infra-sub { color: var(--i-muted); }
+
+/* top chain: internet -> gateway -> core switch */
+.infra-top {
+  display: grid; column-gap: 10px;
+  grid-template-columns: 1fr minmax(0, 250px) 1fr;
+  grid-template-areas: "solar inet ." ". l1 ." ". gw utr" ". l2 ." ". sw .";
+}
+.ic {
+  display: flex; gap: 0.6rem; align-items: center;
+  background: var(--i-card); border: 1px solid var(--i-line);
+  border-radius: 8px; padding: 0.55rem 0.7rem;
+}
+.ic-solar { grid-area: solar; } .ic-solar i { color: #f5c542; }
+.ic-inet { grid-area: inet; } .ic-gw { grid-area: gw; } .ic-sw { grid-area: sw; }
+.ic-gw i, .ic-sw i { color: var(--i-blue); }
+.ic-utr { grid-area: utr; align-self: center; justify-self: start; position: relative; }
+.ic-utr::before {
+  content: ""; position: absolute; right: 100%; top: 50%; width: 10px;
+  border-top: 1px dashed var(--i-muted);
+}
+.il-1 { grid-area: l1; } .il-2 { grid-area: l2; }
+.il, .infra-branch span {
+  display: flex; justify-content: center; align-items: center;
+  height: 26px; position: relative;
+}
+.il::before, .infra-branch span::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+  border-left: 1px solid var(--i-muted);
+}
+.infra em {
+  position: relative; font-style: normal; font-size: 0.7rem; font-weight: 600;
+  padding: 0 0.35rem; border-radius: 4px;
+  background: var(--i-card); border: 1px solid var(--i-line); color: var(--i-muted);
+}
+
+/* three-way branch to the groups */
+.infra-branch {
+  display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 10px;
+  position: relative; margin-top: 26px;
+}
+.infra-branch::before {
+  content: ""; position: absolute; top: 0; left: 16.6%; right: 16.6%;
+  border-top: 1px solid var(--i-muted);
+}
+.infra-branch::after {
+  content: ""; position: absolute; bottom: 100%; left: 50%; height: 26px;
+  border-left: 1px solid var(--i-muted);
+}
+.infra-branch .c-blue::before, .infra-branch .c-blue em { border-color: var(--i-blue); color: var(--i-blue); }
+.infra-branch .c-teal::before, .infra-branch .c-teal em { border-color: var(--i-teal); color: var(--i-teal); }
+.infra-branch .c-orange::before, .infra-branch .c-orange em { border-color: var(--i-orange); color: var(--i-orange); }
+.infra .il em.c-blue { color: var(--i-blue); border-color: var(--i-blue); }
+
+/* groups */
+.infra-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ig { --c: var(--i-blue); border: 1px solid var(--c); border-radius: 10px; padding: 0.7rem; background: color-mix(in srgb, var(--c) 7%, var(--i-bg)); }
+.g-teal { --c: var(--i-teal); } .g-orange { --c: var(--i-orange); }
+.ig h4 {
+  display: flex; gap: 0.45rem; align-items: center; margin: 0 0 0.6rem;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--c);
+}
+.is { border: 1px solid var(--i-line); border-radius: 8px; padding: 0.55rem 0.6rem; background: var(--i-card); }
+.is + .is { margin-top: 8px; }
+.is h5 { font-size: 0.78rem; font-weight: 600; margin: 0 0 0.45rem; color: var(--i-ink); }
+.is ul { list-style: none; margin: 0; padding: 0; }
+.is li {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 0.55rem;
+  align-items: center; padding: 0.25rem 0;
+}
+.is li i { grid-row: span 2; color: var(--c); }
+.is li.dash { border-top: 1px dashed var(--i-line); margin-top: 0.25rem; padding-top: 0.4rem; }
+
+@media (max-width: 640px) {
+  .infra-top {
+    grid-template-columns: 1fr;
+    grid-template-areas: "solar" "inet" "l1" "gw" "utr" "l2" "sw";
+  }
+  .ic-utr { justify-self: stretch; margin-top: 6px; }
+  .ic-utr::before { display: none; }
+  .ic-solar { margin-bottom: 10px; }
+  .infra-branch { display: none; }
+  .infra-groups { grid-template-columns: 1fr; margin-top: 14px; }
+}
