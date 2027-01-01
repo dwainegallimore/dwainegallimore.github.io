@@ -11,8 +11,8 @@ That's the idea. The rest of this page is how it got out of hand.
 
 ### At a glance
 
-- **Compute:** a four-node Proxmox cluster with shared Ceph storage, plus Raspberry Pis for management and AI
-- **Storage:** two NAS boxes, around 13 TB, backed up to a separate server
+- **Compute:** a four-node Proxmox cluster, with Ceph storage shared across three of the nodes, plus Raspberry Pis for management and AI
+- **Storage:** two NASes, around 22 TB, with a separate backup server
 - **Network:** UniFi, a 2.5 GbE backbone, mostly PoE, a VLAN for each kind of traffic
 - **Energy:** solar and a home battery, run by Home Assistant against a time-of-use tariff
 - **Operations:** a private git repo of every decision, issue and change, maintained with Claude over MCP
@@ -27,7 +27,7 @@ First I tried Kubernetes on the Pis. The Pis disagreed.
 
 So I put Proxmox on an old mini PC. I already had a NUC, so naturally I built a cluster. A two-node cluster is mostly useless (neither node can outvote the other when something breaks) and I didn't want a Pi as the tiebreaker, so I bought another mini PC.
 
-That was meant to be the end of it. Today it's four matching small-form-factor nodes running Ceph. Guests restart elsewhere if a node dies, and I can patch the cluster one node at a time with nothing going offline.
+That was meant to be the end of it. Today it's three small-form-factor PCs running Ceph, and an old desktop tower that joined because it had room for the NAS drives. Most guests on the Ceph nodes restart elsewhere if one dies, and I can patch the cluster one node at a time. Only the NAS on the tower has to go down for its turn.
 
 ## The network rabbit hole
 
@@ -45,7 +45,7 @@ Where it is now:
 
 - **Speed:** 2.5 GbE backbone, multi-gig to the rooms that matter
 - **Power:** almost everything on PoE
-- **Storage traffic:** its own VLAN, with no internet access at all
+- **Storage traffic:** its own VLAN, firewalled so only a short list of devices can get in
 - **Segmentation:** VLANs for management, storage, IoT, audio and working from home, the last tuned to keep a corporate VPN client happy
 - **IoT:** locked down hard, with intrusion detection watching. That's how I found out my robot vacuum keeps trying to reach the gateway's admin page. Constantly. 🙄
 
@@ -53,7 +53,7 @@ Where it is now:
 
 With the network sorted, I turned the boxes running Home Assistant and a few Docker containers into a full home cloud:
 
-- **Storage:** about 13 TB across two NAS boxes, shared to every device in the house
+- **Storage:** about 22 TB across two NASes (one a box, one a VM), shared to every device in the house
 - **Backups:** a separate backup server, with restores actually tested
 - **Passwords and logins:** a self-hosted password manager, and single sign-on with passkeys
 - **Media:** films, TV, and music that plays on speakers around the house
